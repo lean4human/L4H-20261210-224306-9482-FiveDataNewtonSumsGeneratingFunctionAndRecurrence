@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero exponents are allowed. The all-zero vector has weighted degree zero and is excluded at every positive index used by the target.",
+      "clause": "weighted-multiplicities",
+      "conclusion": "Every multiplicity vector of the given weighted degree appears exactly once in the finite set used for the coefficient sum.",
+      "definitions": "A function on Fin 5 represents the exponent vector. The value of coordinate i has weight i plus one. The plain sum counts factors.",
+      "dependencies": "The factor count is at most the weighted degree. The finite union ranges over those counts, and each vector belongs to its unique count antidiagonal.",
+      "hypotheses": "The five variables have weights one through five. A positive weighted degree forces at least one exponent to be positive.",
+      "nonvacuity": "For every positive k, the vector assigning k to the weight-one coordinate and zero to the remaining coordinates has degree k.",
+      "quantifiers": "The index k ranges over positive integers. The monomial exponents range independently over five natural numbers subject to weighted degree k.",
+      "scope_and_credit": "The five-data family is named by A301420 and Table GW.n=5. Page 3 of the fixed preprint defines weighted exponent tuples with nonnegative entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coordinate contributes factorial one and binomial power one. A vector with all coordinates zero is outside the degree-k sum.",
+      "clause": "literal-coefficient",
+      "conclusion": "The Lean definition computes the rational literal coefficient of each monomial in the five normalized elementary symmetric variables.",
+      "definitions": "The scalar factor is k divided by five times the factor count. The multinomial factor, scaled binomial powers and parity sign agree with the displayed coefficient.",
+      "dependencies": "The definition uses ordinary rational arithmetic, natural factorials and the five binomial factors obtained by scaling the elementary symmetric variables.",
+      "hypotheses": "An admissible vector has positive factor count. The factorial of each natural exponent is positive, including the factorial of zero.",
+      "nonvacuity": "At k equal to one the unique degree-one vector gives the rational coefficient one, in agreement with the first OEIS sample.",
+      "quantifiers": "The coefficient is used for every positive k and every multiplicity vector in the degree-k finite set.",
+      "scope_and_credit": "Page 4, equation (2), of the fixed Wojnar, Wojnar and Brin preprint gives the literal coefficient. Specializing the family size to five gives exactly the rational factors in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative coefficients contribute zero. The natural-number index zero is outside the sequence domain fixed in Lean.",
+      "clause": "strict-positive-sum",
+      "conclusion": "Summing the coefficient when positive and zero otherwise gives the stated sum over precisely the finite positive subset.",
+      "definitions": "The rational comparison in Lean selects the literal monomial coefficient exactly when it is strictly greater than zero.",
+      "dependencies": "This definition uses the weighted finite set and the literal rational coefficient. Neither conjectural formula is an input to the sum.",
+      "hypotheses": "All inputs are symbolic monomial coefficients in the chosen variables. Evaluation at data values plays no part in the positivity test.",
+      "nonvacuity": "The first twenty-one frozen literal sums agree with the printed A301420 terms. The first seven also agree with the five-data table, starting with the unique positive coefficient one at index one.",
+      "quantifiers": "For each positive k the sum ranges over the degree-k multiplicity vectors, with an individual positivity test at every vector.",
+      "scope_and_credit": "The NAME and COMMENTS of Gregory Gerard Wojnar’s OEIS A301420 describe the strict positive sum. Table GW.n=5 on page 23 of the cited preprint labels and tabulates the positive coefficient sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero receives the sequence value at index one. All higher degrees likewise refer to a positive sequence index.",
+      "clause": "offset-one-series",
+      "conclusion": "The exponent k minus one and Lean’s coefficient at degree j specify exactly the same rational formal power series.",
+      "definitions": "The series constructor mk assigns the value of the positive sum at index j plus one to the coefficient at degree j.",
+      "dependencies": "The construction requires the positive coefficient sum and the formal power series constructor. It places no convergence condition on the formal variable.",
+      "hypotheses": "The OEIS sequence starts at index one. The frozen statement makes this indexing convention explicit for the ordinary generating function.",
+      "nonvacuity": "The series is specified in every degree by a rational finite sum. The coefficient at degree zero is the printed initial value one.",
+      "quantifiers": "Every power-series degree is a natural number. Each degree corresponds to the positive sequence index one greater than that degree.",
+      "scope_and_credit": "The OEIS OFFSET field reads one comma two. The offset-one generating-function convention is recorded in the dossier and agrees with the printed constant coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero both factors of the denominator and the numerator have constant coefficient one, as required for the first sequence value.",
+      "clause": "rational-generating-function",
+      "conclusion": "The first conjunct has exactly the displayed numerator and factored denominator. The expanded denominator printed in OEIS equals this product.",
+      "definitions": "The positive series is the offset-one ordinary generating function. Power series inverse implements the displayed fraction over the rationals.",
+      "dependencies": "The equation uses only the five-data literal sum, the index shift and formal arithmetic over the rationals. No assertion about analytic convergence is used.",
+      "hypotheses": "The factored denominator has constant coefficient one. Its inverse is defined as a unit in the rational formal power series ring.",
+      "nonvacuity": "The left side is defined by the literal coefficient sum. The rational series on the right is fixed independently by its numerator and unit denominator.",
+      "quantifiers": "This is one identity of rational formal power series, so it fixes the coefficient at every nonnegative degree.",
+      "scope_and_credit": "A301420 FORMULA contains the original five-data formula. The fixed dossier records the broader A302764 generating-function assertion as prior context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the largest required index is fifteen and the smallest is one. Each occurrence has a defined value.",
+      "clause": "positive-index-recurrence",
+      "conclusion": "The equality isolates the term at shift fourteen. All signs and coefficients match the OEIS line, including the omission of shift six.",
+      "definitions": "The second conjunct applies the recurrence predicate to the same rational sequence used to construct the shifted generating function.",
+      "dependencies": "The target conjoins this identity with the rational generating function, putting both formulas under the same fixed coefficient definition.",
+      "hypotheses": "Every shifted index from n through n plus fourteen is in the positive-index domain. The statement imposes no further conditions on n.",
+      "nonvacuity": "The domain includes one and is infinite. The previously defined literal sums supply every required sequence value.",
+      "quantifiers": "The recurrence holds for every integer at least one. Lean quantifies over positive natural numbers, which represent precisely this range.",
+      "scope_and_credit": "This is the second A301420 FORMULA assertion. The universal positive-index interpretation follows the stated offset and the interpretation recorded under Trureturing issue 23723.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9573d5fcc0e6c7190215ba08ccf60cd9d096b2d9a4d2eeff454414fd02eb43c2",
+  "repository": "lean4human/L4H-20261210-224306-9482-FiveDataNewtonSumsGeneratingFunctionAndRecurrence",
+  "reviewer_operation": "site-review-ddB0R3akACbKlhmRfT6Symt_ikvP-px-3GHiwKoBlJo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A301420, by entry author Gregory Gerard Wojnar, defines the positive coefficient sum for five data, gives offset one, and prints the generating function and the order-fourteen recurrence in separate FORMULA lines. The weighted exponent set comes from page 3 and the coefficient normalization from equation (2) on page 4 of arXiv:1706.08381v2 by Wojnar, Wojnar and Brin. Page 23, Table GW.n=5, gives the first seven positive coefficient sums, which agree with the frozen definition and the OEIS samples. The first four clauses identify the sequence and its index shift. The final two clauses match the factored rational identity and all printed recurrence terms. The offset-one series and recurrence for every positive index make explicit the interpretation recorded in Trureturing issue 23723. A separate COMMENTS sentence gives an asymptotic ratio. The fixed Trureturing declaration proves both FORMULA claims on the frozen domain.",
+  "source_digest": "8fe58f64790d87227b0bf4ad7bee93a5ff8f161e718ee9eeff9b5382e6a06bd1",
+  "target_id": "proposition"
+}
