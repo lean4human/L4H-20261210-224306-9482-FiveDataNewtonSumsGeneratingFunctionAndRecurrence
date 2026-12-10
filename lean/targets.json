@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-224306-9482-FiveDataNewtonSumsGeneratingFunctionAndRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the five-data sequence $a(k)$ defined below, prove that its shifted ordinary generating function satisfies the following identity in $\\mathbb{Q}[[X]]$.\n\n$$\nF(X)=\\frac{1-X(1+X)^4}{(1-X)(2-(1+X)^5)}.\n$$\n\nProve also that for every integer $n\\ge1$ the following recurrence holds.\n\n$$\n\\begin{aligned}\na(n+14)={}&7a(n+13)-a(n+12)-6a(n+11)+2a(n+10)-a(n+9)\\\\\n&+4a(n+8)+a(n+7)+4a(n+5)+2a(n+4)-a(n+3)\\\\\n&-5a(n+2)-4a(n+1)-a(n).\n\\end{aligned}\n$$",
+          "title": "Generating function and recurrence for positive coefficients of five-data Newton sums",
+          "value": "Identifies a rational ordinary generating function and an all-index recurrence for the sum of strictly positive monomial coefficients of normalized Newton sums with five data."
+        },
+        "zh": {
+          "statement": "对下文定义的五个数据情形的序列 $a(k)$，证明其移位普通生成函数在 $\\mathbb{Q}[[X]]$ 中满足下列恒等式。\n\n$$\nF(X)=\\frac{1-X(1+X)^4}{(1-X)(2-(1+X)^5)}.\n$$\n\n并证明对每个整数 $n\\ge1$，下列递推式成立。\n\n$$\n\\begin{aligned}\na(n+14)={}&7a(n+13)-a(n+12)-6a(n+11)+2a(n+10)-a(n+9)\\\\\n&+4a(n+8)+a(n+7)+4a(n+5)+2a(n+4)-a(n+3)\\\\\n&-5a(n+2)-4a(n+1)-a(n).\n\\end{aligned}\n$$",
+          "title": "五个数据的牛顿和正系数总和的生成函数与递推",
+          "value": "确定五个数据情形下归一化牛顿和的单项式严格正系数之和的有理普通生成函数，以及对所有正整数指标成立的递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gregory Gerard Wojnar"
+        ],
+        "locator": "A301420, NAME, COMMENTS, OFFSET and FORMULA, fixed snapshot recorded as revision 28",
+        "path": "README.md",
+        "prior_credit": "Gregory Gerard Wojnar authored A301420. G. G. Wojnar, D. S. Wojnar and L. Q. Brin provide the coefficient normalization. The Trureturing dossier records A302764 as a prior assertion of the generating-function family. The Trureturing formal proof treats both formulas for five data.",
+        "revision": "22596fda44b3d569e38550b147ab6ca92cb70c13",
+        "sha256": "8fe58f64790d87227b0bf4ad7bee93a5ff8f161e718ee9eeff9b5382e6a06bd1"
+      },
+      "state": "preparing",
+      "target_digest": "1f3cea2932cf527a4a64d70a6165097deed0400071c615814d299ed9b48c5c77"
+    }
+  }
 }
