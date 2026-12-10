@@ -24,6 +24,30 @@
           "value": "确定五个数据情形下归一化牛顿和的单项式严格正系数之和的有理普通生成函数，以及对所有正整数指标成立的递推。"
         }
       },
+      "review": {
+        "boundary_cases": "At degree zero the series takes the sequence value at one. A positive weighted degree guarantees a positive factor count. At base index one, every sequence index required by the recurrence lies between one and fifteen.",
+        "correspondence": {
+          "conclusion": "The offset-one series equals the stated rational formal power series, and the original recurrence holds at every positive index.",
+          "correspondence": "Finite multiplicity vectors, normalized literal coefficients, the positivity test, the index shift and both identities agree between the manuscript and the frozen Lean definitions.",
+          "definitions": "Monomials are indexed by five nonnegative exponents of the given weighted degree. Each literal coefficient includes the normalized multinomial weight and parity sign. The sequence sums the strictly positive coefficients.",
+          "hypotheses": "Sequence and recurrence indices are positive integers. The formal series has rational coefficients, and the denominator is a unit with constant coefficient one.",
+          "reviewer": "site-review-ddB0R3akACbKlhmRfT6Symt_ikvP-px-3GHiwKoBlJo",
+          "scope": "The conjunction covers the two five-data FORMULA assertions. The asymptotic ratio and the broader generating-function family have separate OEIS coordinates.",
+          "source_statement": "A301420 gives the rational generating function and the order fourteen recurrence for the positive coefficient sums of normalized five-variable Newton sums."
+        },
+        "dependencies": "The sequence comes from OEIS A301420 and from the normalized Girard–Waring coefficient in equation (2), pages 3–4 of the fixed Wojnar, Wojnar and Brin preprint. Table GW.n=5 on page 23 reports the first seven positive sums. The Lean definitions use finite sums, factorials and rational formal power series. The fixed Trureturing declaration supplies a proof of both identities.",
+        "domains": "The multiplicity vectors have five natural-number coordinates. The sequence and recurrence are indexed by positive natural numbers, and the series uses nonnegative degrees and rational coefficients.",
+        "evidence": {
+          "audit_sha256": "5ff3761b2c08b9b17366aaac9c7a668bd1f5ae87cfb44263cf4d6eab8b1c64fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9573d5fcc0e6c7190215ba08ccf60cd9d096b2d9a4d2eeff454414fd02eb43c2"
+        },
+        "nonvacuity": "Each degree has at least one exponent vector supported on the weight-one coordinate, and the first sequence value is one. Both sides of the generating-function identity are well-defined independent constructions.",
+        "preparer": "site-publication-22596fda44b3d569e38550b147ab6ca92cb70c13",
+        "reviewer": "site-review-ddB0R3akACbKlhmRfT6Symt_ikvP-px-3GHiwKoBlJo",
+        "source_sha256": "8fe58f64790d87227b0bf4ad7bee93a5ff8f161e718ee9eeff9b5382e6a06bd1",
+        "target_digest": "1f3cea2932cf527a4a64d70a6165097deed0400071c615814d299ed9b48c5c77"
+      },
       "source": {
         "authors": [
           "Gregory Gerard Wojnar"
@@ -34,7 +58,7 @@
         "revision": "22596fda44b3d569e38550b147ab6ca92cb70c13",
         "sha256": "8fe58f64790d87227b0bf4ad7bee93a5ff8f161e718ee9eeff9b5382e6a06bd1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1f3cea2932cf527a4a64d70a6165097deed0400071c615814d299ed9b48c5c77"
     }
   }
