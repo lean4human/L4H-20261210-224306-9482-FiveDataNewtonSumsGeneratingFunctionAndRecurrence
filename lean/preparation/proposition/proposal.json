@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a positive integer $k$. Let the five variables be the normalized elementary symmetric variables $s_i=e_i/\\binom{5}{i}$ for $1\\le i\\le5$. The monomial $\\prod_{i=1}^{5}s_i^{m_i}$ has multiplicity vector $m$ and factor count $r$. Define\n\n$$\nM_k=\\left\\{(m_1,\\ldots,m_5)\\in\\mathbb{Z}_{\\ge0}^5:\\ \\sum_{i=1}^{5}i\\,m_i=k\\right\\},\n\\qquad r=\\sum_{i=1}^{5}m_i.\n$$",
+      "id": "weighted-multiplicities",
+      "lean_fragment": "abbrev A301420Multiplicity := Fin 5 → ℕ\n\n/-- The number of factors in a monomial. -/\nnoncomputable def a301420Count (m : A301420Multiplicity) : ℕ := ∑ i, m i\n\n/-- The weighted degree of a monomial. -/\nnoncomputable def a301420Degree (m : A301420Multiplicity) : ℕ := ∑ i, (i.val + 1) * m i\n\n/-- All multiplicity vectors of the given weighted degree, each occurring once. -/\nnoncomputable def a301420Multiplicities (k : ℕ) : Finset A301420Multiplicity :=\n  (range (k + 1)).biUnion fun r => (piAntidiag univ r).filter fun m => a301420Degree m = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\in M_k$ we have $r>0$. Define its normalized Girard–Waring coefficient and the positive coefficient sum by\n\n$$\nc(k,m)=\\frac{k}{5r}(-1)^{k+r}\n       \\frac{r!}{\\prod_{i=1}^{5} m_i!}\n       \\prod_{i=1}^{5}\\binom{5}{i}^{m_i},",
+      "id": "literal-coefficient",
+      "lean_fragment": "noncomputable def a301420LiteralCoefficient (k : ℕ+) (m : A301420Multiplicity) : ℚ :=\n  ((k : ℕ) : ℚ) / (5 * (a301420Count m : ℚ)) * (-1) ^ ((k : ℕ) + a301420Count m) *\n    (((a301420Count m).factorial : ℚ) / (∏ i, ((m i).factorial : ℚ))) *\n      ∏ i, ((5 : ℕ).choose (i.val + 1) : ℚ) ^ m i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad a(k)=\\sum_{\\substack{m\\in M_k\\\\ c(k,m)>0}}c(k,m).\n$$\n\nEach monomial contributes separately, before data values are substituted.",
+      "id": "strict-positive-sum",
+      "lean_fragment": "noncomputable def a301420PositiveCoefficient (k : ℕ+) : ℚ :=\n  ∑ m ∈ a301420Multiplicities k, if 0 < a301420LiteralCoefficient k m then a301420LiteralCoefficient k m else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the offset-one sequence, set $F(X)=\\sum_{k\\ge1}a(k)X^{k-1}$.",
+      "id": "offset-one-series",
+      "lean_fragment": "noncomputable def a301420PositiveSeries : ℚ⟦X⟧ := mk fun n => a301420PositiveCoefficient ⟨n + 1, by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the five-data sequence $a(k)$ defined below, prove that its shifted ordinary generating function satisfies the following identity in $\\mathbb{Q}[[X]]$.\n\n$$\nF(X)=\\frac{1-X(1+X)^4}{(1-X)(2-(1+X)^5)}.\n$$",
+      "id": "rational-generating-function",
+      "lean_fragment": "a301420PositiveSeries = (1 - X * (1 + X) ^ 4) *\n      (((1 - X) * (2 - (1 + X) ^ 5)) : ℚ⟦X⟧)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove also that for every integer $n\\ge1$ the following recurrence holds.\n\n$$\n\\begin{aligned}\na(n+14)={}&7a(n+13)-a(n+12)-6a(n+11)+2a(n+10)-a(n+9)\\\\\n&+4a(n+8)+a(n+7)+4a(n+5)+2a(n+4)-a(n+3)\\\\\n&-5a(n+2)-4a(n+1)-a(n).\n\\end{aligned}\n$$",
+      "id": "positive-index-recurrence",
+      "lean_fragment": "∀ n : ℕ+, a (n + 14) = 7 * a (n + 13) - a (n + 12) - 6 * a (n + 11) +\n    2 * a (n + 10) - a (n + 9) + 4 * a (n + 8) + a (n + 7) +\n    4 * a (n + 5) + 2 * a (n + 4) - a (n + 3) - 5 * a (n + 2) -\n    4 * a (n + 1) - a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22596fda44b3d569e38550b147ab6ca92cb70c13",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the shifted rational generating function and the order fourteen recurrence together for the sum of strictly positive monomial coefficients at every positive index in the five data case.",
+      "credit": "OEIS A301420 is credited to Gregory Gerard Wojnar and lists both formula conjectures. Gregory Gerard Wojnar, Daniel Sz. Wojnar and Leon Q. Brin supply the coefficient normalization and the published table of positive coefficient sums for five data. The Trureturing archive records the broader generating function assertion in A302764. Trureturing supplies the formal proof of both five-data identities.",
+      "motivation": "For every positive degree, the normalized Newton sum has a finite list of monomial coefficients. Summing the strictly positive coefficients gives a sequence described by a rational generating function and a recurrence.",
+      "statement": "For the five-data sequence $a(k)$ defined below, prove that its shifted ordinary generating function satisfies the following identity in $\\mathbb{Q}[[X]]$.\n\n$$\nF(X)=\\frac{1-X(1+X)^4}{(1-X)(2-(1+X)^5)}.\n$$\n\nProve also that for every integer $n\\ge1$ the following recurrence holds.\n\n$$\n\\begin{aligned}\na(n+14)={}&7a(n+13)-a(n+12)-6a(n+11)+2a(n+10)-a(n+9)\\\\\n&+4a(n+8)+a(n+7)+4a(n+5)+2a(n+4)-a(n+3)\\\\\n&-5a(n+2)-4a(n+1)-a(n).\n\\end{aligned}\n$$",
+      "title": "Generating function and recurrence for positive coefficients of five-data Newton sums"
+    },
+    "zh": {
+      "contribution": "固定命题以五个数据情形下严格为正的单项式系数之和定义序列，同时陈述从首项开始的移位有理生成函数和对每个正整数指标成立的十四阶递推。",
+      "credit": "OEIS 条目 A301420 的作者是 Gregory Gerard Wojnar，条目记录了两条公式猜想。Gregory Gerard Wojnar、Daniel Sz. Wojnar 和 Leon Q. Brin 的论文给出了归一化系数和五个数据情形的正系数和表。Trureturing 档案记载 A302764 所述的生成函数族，五个数据情形下两条公式的形式化证明由 Trureturing 给出。",
+      "motivation": "对每个正整数次数，把归一化牛顿和中严格为正的单项式系数加总得到一项。有理生成函数和递推式刻画这样得到的序列。",
+      "statement": "对下文定义的五个数据情形的序列 $a(k)$，证明其移位普通生成函数在 $\\mathbb{Q}[[X]]$ 中满足下列恒等式。\n\n$$\nF(X)=\\frac{1-X(1+X)^4}{(1-X)(2-(1+X)^5)}.\n$$\n\n并证明对每个整数 $n\\ge1$，下列递推式成立。\n\n$$\n\\begin{aligned}\na(n+14)={}&7a(n+13)-a(n+12)-6a(n+11)+2a(n+10)-a(n+9)\\\\\n&+4a(n+8)+a(n+7)+4a(n+5)+2a(n+4)-a(n+3)\\\\\n&-5a(n+2)-4a(n+1)-a(n).\n\\end{aligned}\n$$",
+      "title": "五个数据的牛顿和正系数总和的生成函数与递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224306-9482-FiveDataNewtonSumsGeneratingFunctionAndRecurrence",
+  "review_scope": {
+    "boundary_cases": "At degree zero the series takes the sequence value at one. A positive weighted degree guarantees a positive factor count. At base index one, every sequence index required by the recurrence lies between one and fifteen.",
+    "correspondence": {
+      "conclusion": "The offset-one series equals the stated rational formal power series, and the original recurrence holds at every positive index.",
+      "correspondence": "Finite multiplicity vectors, normalized literal coefficients, the positivity test, the index shift and both identities agree between the manuscript and the frozen Lean definitions.",
+      "definitions": "Monomials are indexed by five nonnegative exponents of the given weighted degree. Each literal coefficient includes the normalized multinomial weight and parity sign. The sequence sums the strictly positive coefficients.",
+      "hypotheses": "Sequence and recurrence indices are positive integers. The formal series has rational coefficients, and the denominator is a unit with constant coefficient one.",
+      "reviewer": "site-review-ddB0R3akACbKlhmRfT6Symt_ikvP-px-3GHiwKoBlJo",
+      "scope": "The conjunction covers the two five-data FORMULA assertions. The asymptotic ratio and the broader generating-function family have separate OEIS coordinates.",
+      "source_statement": "A301420 gives the rational generating function and the order fourteen recurrence for the positive coefficient sums of normalized five-variable Newton sums."
+    },
+    "dependencies": "The sequence comes from OEIS A301420 and from the normalized Girard–Waring coefficient in equation (2), pages 3–4 of the fixed Wojnar, Wojnar and Brin preprint. Table GW.n=5 on page 23 reports the first seven positive sums. The Lean definitions use finite sums, factorials and rational formal power series. The fixed Trureturing declaration supplies a proof of both identities.",
+    "domains": "The multiplicity vectors have five natural-number coordinates. The sequence and recurrence are indexed by positive natural numbers, and the series uses nonnegative degrees and rational coefficients.",
+    "nonvacuity": "Each degree has at least one exponent vector supported on the weight-one coordinate, and the first sequence value is one. Both sides of the generating-function identity are well-defined independent constructions.",
+    "preparer": "site-publication-22596fda44b3d569e38550b147ab6ca92cb70c13",
+    "reviewer": "site-review-ddB0R3akACbKlhmRfT6Symt_ikvP-px-3GHiwKoBlJo",
+    "source_sha256": "8fe58f64790d87227b0bf4ad7bee93a5ff8f161e718ee9eeff9b5382e6a06bd1",
+    "target_digest": "1f3cea2932cf527a4a64d70a6165097deed0400071c615814d299ed9b48c5c77"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gregory Gerard Wojnar"
+    ],
+    "locator": "A301420, NAME, COMMENTS, OFFSET and FORMULA, fixed snapshot recorded as revision 28",
+    "path": "README.md",
+    "prior_credit": "Gregory Gerard Wojnar authored A301420. G. G. Wojnar, D. S. Wojnar and L. Q. Brin provide the coefficient normalization. The Trureturing dossier records A302764 as a prior assertion of the generating-function family. The Trureturing formal proof treats both formulas for five data.",
+    "revision": "22596fda44b3d569e38550b147ab6ca92cb70c13",
+    "sha256": "8fe58f64790d87227b0bf4ad7bee93a5ff8f161e718ee9eeff9b5382e6a06bd1"
+  },
+  "source_digest": "8fe58f64790d87227b0bf4ad7bee93a5ff8f161e718ee9eeff9b5382e6a06bd1",
+  "sources": {
+    "README.md": {
+      "sha256": "8fe58f64790d87227b0bf4ad7bee93a5ff8f161e718ee9eeff9b5382e6a06bd1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Log\nimport Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Data.Nat.Choose.Multinomial\nimport Mathlib.Tactic\n\nopen scoped BigOperators\nopen Finset PowerSeries\n\n/-- Five multiplicities, corresponding to weights one through five. -/\nabbrev A301420Multiplicity := Fin 5 → ℕ\n\n/-- The number of factors in a monomial. -/\nnoncomputable def a301420Count (m : A301420Multiplicity) : ℕ := ∑ i, m i\n\n/-- The weighted degree of a monomial. -/\nnoncomputable def a301420Degree (m : A301420Multiplicity) : ℕ := ∑ i, (i.val + 1) * m i\n\n/-- All multiplicity vectors of the given weighted degree, each occurring once. -/\nnoncomputable def a301420Multiplicities (k : ℕ) : Finset A301420Multiplicity :=\n  (range (k + 1)).biUnion fun r => (piAntidiag univ r).filter fun m => a301420Degree m = k\n\n/-- The coefficient of a single monomial before any data valuation. -/\nnoncomputable def a301420LiteralCoefficient (k : ℕ+) (m : A301420Multiplicity) : ℚ :=\n  ((k : ℕ) : ℚ) / (5 * (a301420Count m : ℚ)) * (-1) ^ ((k : ℕ) + a301420Count m) *\n    (((a301420Count m).factorial : ℚ) / (∏ i, ((m i).factorial : ℚ))) *\n      ∏ i, ((5 : ℕ).choose (i.val + 1) : ℚ) ^ m i\n\n/-- A301420, defined only at positive indices by strict positivity of each monomial. -/\nnoncomputable def a301420PositiveCoefficient (k : ℕ+) : ℚ :=\n  ∑ m ∈ a301420Multiplicities k, if 0 < a301420LiteralCoefficient k m then a301420LiteralCoefficient k m else 0\n\n/-- The shifted series has coefficient a(n+1) at degree n. -/\nnoncomputable def a301420PositiveSeries : ℚ⟦X⟧ := mk fun n => a301420PositiveCoefficient ⟨n + 1, by omega⟩\n\n/-- The exact order-fourteen relation on the positive-index domain. -/\ndef a301420Recurrence (a : ℕ+ → ℚ) : Prop :=\n  ∀ n : ℕ+, a (n + 14) = 7 * a (n + 13) - a (n + 12) - 6 * a (n + 11) +\n    2 * a (n + 10) - a (n + 9) + 4 * a (n + 8) + a (n + 7) +\n    4 * a (n + 5) + 2 * a (n + 4) - a (n + 3) - 5 * a (n + 2) -\n    4 * a (n + 1) - a n\n\n/-- The two formulas for the five-data sequence. -/\ndef wishpool_target_prop : Prop :=\n    a301420PositiveSeries = (1 - X * (1 + X) ^ 4) *\n      (((1 - X) * (2 - (1 + X) ^ 5)) : ℚ⟦X⟧)⁻¹ ∧\n      a301420Recurrence a301420PositiveCoefficient\n",
+    "state": "preparing",
+    "target_digest": "1f3cea2932cf527a4a64d70a6165097deed0400071c615814d299ed9b48c5c77"
+  },
+  "target_id": "proposition"
+}
